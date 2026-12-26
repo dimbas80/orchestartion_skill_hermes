@@ -55,12 +55,24 @@ Each smell reads *what it is* → *how to fix*; match it against the diff:
 - **Middle Man**: a class or function that mostly just delegates onward. → cut it, call the real target direct.
 - **Refused Bequest**: a subclass or implementer that ignores or overrides most of what it inherits. → drop the inheritance, use composition.
 
-### 4. Run both axes (Kanban mode primary, delegate_task fallback)
+### 4. Static security scan
+
+Before dispatching the axes, run a mechanical scan over the full diff —
+hardcoded secrets (`(api_key|secret|password|token)\s*=\s*["'][^"']{6,}`),
+shell injection (`os.system`, `shell=True`), `eval(`/`exec(` reachable with
+user input, unsafe deserialization (`pickle.loads`), string-built SQL
+(`execute(f"`, `.format(...SELECT`)). Pass every match into both sub-agent
+prompts as a candidate, not a verdict: a confirmed match is a hard violation
+reported under its axis; a ruled-out one (test fixture, documented pattern)
+gets a one-line dismissal in the report. The scan is a floor, not the
+review — absence of matches never suppresses a finding.
+
+### 5. Run both axes (Kanban mode primary, delegate_task fallback)
 
 **Kanban mode (multi-profile setup):** the review arrives from the Orchestrator
 as a kanban task for the reviewer profile. Run the two axes as two strictly
 separate passes in this session (Standards first, then Spec); for a large diff,
-as the Orchestrator for one review task per axis. Aggregate as in step 5. Never
+as the Orchestrator for one review task per axis. Aggregate as in step 6. Never
 merge the lenses mid-pass.
 
 **Solo-session fallback:** one `delegate_task` call with both tasks runs them in
@@ -81,7 +93,7 @@ run the two reviews yourself as two strictly separate passes.
 
 If the spec is missing, skip the Spec sub-agent and note this in the final report.
 
-### 5. Aggregate
+### 6. Aggregate
 
 Present the two reports under `## Standards` and `## Spec` headings, verbatim or lightly cleaned. Do **not** merge or rerank findings, because the two axes are deliberately separate (see _Why two axes_).
 

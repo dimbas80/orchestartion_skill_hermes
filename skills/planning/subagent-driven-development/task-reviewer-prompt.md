@@ -90,6 +90,14 @@ the model comes from its profile/session (see Model Gate).
     Re-running the suite to regenerate what you failed to read is not
     verification; illegibility of the evidence is not invalidation of it.
 
+    ## Static Security Scan (from the controller)
+
+    [STATIC_SCAN]
+
+    These are mechanical pattern matches, not verdicts. Confirm each against
+    the diff and report confirmed matches as Critical with file:line. A match
+    you can rule out (test fixture, documented pattern) — dismiss in one line.
+
     ## Part 1: Spec Compliance
 
     Compare the diff against What Was Requested:
@@ -183,11 +191,17 @@ the model comes from its profile/session (see Model Gate).
 
     **Task quality:** [Approved | Needs fixes]
 
+    **Score:** [1-10: task fulfillment minus material issues, with a one-line
+    reason — this feeds the fix-loop convergence trend]
+
     **Reasoning:** [1-2 sentence technical assessment]
 ```
 
 **Placeholders:**
 - `[MODEL]` — REQUIRED: reviewer model per SKILL.md Model Selection
+- `[STATIC_SCAN]` — findings of the controller's mechanical security scan over
+  the diff (secrets, shell injection, eval/exec, unsafe deserialization,
+  string-built SQL); the section is absent when the scan found nothing
 - `[BRIEF_FILE]` — REQUIRED: the task brief file (`bash scripts/task-brief PLAN N`
   prints the path; same file the implementer worked from)
 - `[GLOBAL_CONSTRAINTS]` — the binding requirements copied verbatim from

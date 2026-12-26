@@ -55,8 +55,16 @@ diff only. New Critical/Important breakage in the fix diff joins the open
 findings list. Out-of-scope observations go to the ledger as deferred
 minors — they never extend the loop.
 
+**Score every round.** Ask each round's reviewer (the initial task review and
+every scoped re-review) for a score from 1 to 10 — task fulfillment minus
+material issues, one line of reason — and append it to the round's ledger
+line. The trend is the early-warning signal: **two consecutive rounds without
+score growth mean the loop is not converging** — reassign one tier up (in
+rounds 1–3) or flag the owner then, instead of waiting for the round cap to
+discover the loop was stuck.
+
 **After each round,** append to the ledger:
-`Task <N>: fix round <R>/5 (<X> addressed, <Y> open — <finding one-liners>; commits <a7>..<b7>)`
+`Task <N>: fix round <R>/5 (score <S>: <prev>→<now>; <X> addressed, <Y> open — <finding one-liners>; commits <a7>..<b7>)`
 
 Never fix findings yourself in the controller session — your context stays
 clean for coordination, and controller fixes skip review.
